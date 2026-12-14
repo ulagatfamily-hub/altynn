@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Алтын — салон красоты, Астана</title>
+<meta name="description" content="Алтын сұлулық салоны: стрижки, окрашивание, уход и укладки в Астане. Запись через WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✂️%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#f6f6f6;--ln:#e3e3e3;--tx:#1b1b1b;--mu:#777;--ac:#b8893a;--on:#fff}
+input[type=color]{height:44px;padding:3px;cursor:pointer}
+.sws{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--ln);cursor:pointer;padding:0}
+.sw:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Inter,system-ui,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0}
+h1{font-size:64px;line-height:1;letter-spacing:.04em;color:var(--ac);text-align:center}
+.c{text-align:center}.mu{color:var(--mu)}
+.brand{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--mu);margin-bottom:18px}
+.brand i{width:24px;height:24px;border-radius:7px;background:#2563eb;display:grid;place-items:center}
+.sub{letter-spacing:.35em;font-size:12px;text-align:center;color:var(--mu);margin:4px 0 14px}
+.role{font-family:"Cormorant Garamond",serif;font-size:24px;text-align:center}
+.btns{display:grid;gap:10px;margin:20px 0}
+.b{display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:14px;color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;width:100%}
+.b.g{background:#22b858}.b.i{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}.b.p{background:var(--card);border:1px solid var(--ln);color:var(--tx)}
+.b:focus-visible,.row:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.cat{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin:14px 0}
+.cat h2{font-size:28px;color:var(--ac);margin-bottom:6px}
+.row{display:flex;align-items:baseline;gap:8px;padding:10px 0;color:var(--tx);text-decoration:none;border-top:1px solid var(--ln)}
+.row:first-of-type{border-top:0}
+.row span{flex:0 1 auto}.row u{flex:1;border-bottom:1px dotted var(--mu);min-width:12px;text-decoration:none}
+.row b{white-space:nowrap;color:var(--ac);font-weight:600}
+.hint{font-size:13px;text-align:center;color:var(--mu);margin:6px 0 0}
+.foot{margin-top:28px;text-align:center;font-size:13px;color:var(--mu)}
+.foot a{color:var(--mu)}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin:14px 0}
+.box h3{font-size:26px;margin-bottom:8px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}
+.r{display:flex;gap:6px;margin:6px 0}.r .p{width:110px;flex:none}
+.sm{padding:9px 12px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--tx);cursor:pointer;font:inherit}
+.sm.d{color:#e5584a;flex:none}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--ac);color:var(--on);font:600 16px Inter,sans-serif;cursor:pointer;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.back{color:var(--ac);text-decoration:none;font-weight:500}
+.er{color:#e5584a;min-height:20px;margin:8px 0 0}
+.st{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--ln)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ac);color:var(--on);padding:10px 18px;border-radius:30px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+.qr{background:#fff;border-radius:14px;padding:12px;width:220px;max-width:100%;margin:12px auto}
+.qr svg{display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* Firebase Realtime Database URL (необязательно), напр. "https://имя-default-rtdb.firebaseio.com".
+   Пусто = данные хранятся только в браузере владельца. С Firebase: правки цен и статистика видны всем. */
+const FB="";
+const K="altyn_site_v1";
+const DEF={cfg:{name:"Алтын",sub:"сұлулық салоны",role:"Парикмахер-стилист",desc:"Самые лучшие специалисты 🔥",phone:"+77022750999",wa:"77022750999",ig:"https://instagram.com/altyn_sylulyk_salony_astana",addr:"г. Астана, ул. Коргалжын, 30, ЖК «Алем Тау»",bg:"#ffffff",ac:"#b8893a"},
+cats:[
+{n:"Стрижки",items:[{n:"Женская стрижка",p:9000},{n:"Мужская стрижка",p:5000},{n:"Детская стрижка (до 10 лет)",p:3000},{n:"Стрижка чёлки",p:2000},{n:"Коррекция стрижки",p:4000}]},
+{n:"Окрашивание",items:[{n:"Окрашивание в один тон",p:20000},{n:"Тонирование",p:15000},{n:"Сложное окрашивание (AirTouch / Balayage / Шатуш / Омбре)",p:35000},{n:"Осветление",p:25000},{n:"Выход из тёмного",p:40000}]},
+{n:"Уход и восстановление",items:[{n:"Ботокс для волос",p:20000},{n:"Кератиновое выпрямление",p:30000},{n:"Напопластика",p:35000},{n:"Реконструкция и восстановление",p:15000},{n:"Экспресс-уход",p:8000}]},
+{n:"Укладки",items:[{n:"Укладка (локоны / волны)",p:8000},{n:"Выпрямление",p:6000},{n:"Вечерняя / праздничная укладка",p:12000}]}],
+stats:{}};
+let D;
+const $=s=>document.querySelector(s);
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rub=n=>"от "+Number(n||0).toLocaleString("ru-RU")+" ₸";
+const dig=s=>String(s).replace(/\D/g,"");
+async function load(){
+  try{
+    if(FB){const j=await (await fetch(FB+"/salon.json")).json();if(j)return j}
+    else{const s=localStorage.getItem(K);if(s)return JSON.parse(s)}
+  }catch(x){}
+  return structuredClone(DEF);
+}
+async function save(){
+  try{
+    if(FB){const r=await fetch(FB+"/salon.json",{method:"PUT",body:JSON.stringify(D),keepalive:true});if(!r.ok)return false}
+    else localStorage.setItem(K,JSON.stringify(D));
+    return true;
+  }catch(x){return false}
+}
+function toast(t){const o=$("#toast");o.textContent=t;o.classList.add("on");setTimeout(()=>o.classList.remove("on"),2000)}
+function hit(k){D.stats[k]=(D.stats[k]||0)+1;save()}
+async function H(s){
+  try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+  catch(x){return btoa(unescape(encodeURIComponent(s)))}
+}
+const wl=t=>"https://wa.me/"+dig(D.cfg.wa)+"?text="+encodeURIComponent("Здравствуйте!\n\n"+t+"\n\n");
+
+/* ===== Цвета ===== */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const y=rgb(b);return "#"+rgb(a).map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+const lum=h=>{const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+function applyTheme(){
+  const c=D.cfg,s=document.documentElement.style,dk=lum(c.bg)<.35,tx=dk?"#f6f1ea":"#1b1b1b";
+  const ac=Math.abs(lum(c.ac)-lum(c.bg))<.25?tx:c.ac;
+  s.setProperty("--bg",c.bg);s.setProperty("--tx",tx);s.setProperty("--mu",mix(tx,c.bg,.42));
+  s.setProperty("--card",mix(c.bg,dk?"#ffffff":"#000000",dk?.07:.04));s.setProperty("--ln",mix(c.bg,tx,.2));
+  s.setProperty("--ac",ac);s.setProperty("--on",lum(ac)>.45?"#111111":"#ffffff");
+}
+const SW=(k,l)=>l.map(([n,h])=>`<button class="sw" title="${n}" aria-label="${n}" style="background:${h}" onclick="setC('${k}','${h}')"></button>`).join("");
+function setC(k,v){D.cfg[k]=v;applyTheme();const i=$("#c_"+k);if(i)i.value=v}
+
+/* ===== QR ===== */
+let qt="s";
+const siteUrl=()=>location.origin+location.pathname;
+const qrText=m=>m==="w"?wl("Хочу записаться."):siteUrl();
+function qrObj(t){const q=qrcode(0,"M");q.addData(t);q.make();return q}
+function qrSvg(t){try{return qrObj(t).createSvgTag({cellSize:6,margin:2,scalable:true})}catch(x){return `<p style="color:#333;font-size:13px">Не удалось построить QR (нет доступа к библиотеке)</p>`}}
+function qshow(){const b=$("#qb");if(b)b.innerHTML=qrSvg(qrText(qt))}
+function qpng(){
+  try{
+    const q=qrObj(qrText(qt)),n=q.getModuleCount(),m=4,cell=Math.floor(1000/(n+2*m)),s=cell*(n+2*m),c=document.createElement("canvas");
+    c.width=c.height=s;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,s,s);x.fillStyle="#000";
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*cell,(r+m)*cell,cell,cell);
+    const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="qr-"+(qt==="w"?"whatsapp":"site")+".png";document.body.appendChild(a);a.click();a.remove();
+  }catch(x){toast("Не удалось создать PNG")}
+}
+function qprint(){
+  const w=window.open("","_blank");if(!w)return toast("Разрешите всплывающие окна");
+  w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>QR</title><body style="font-family:Georgia,serif;text-align:center;margin:40px"><h1 style="margin:0 0 6px">${e(D.cfg.name)}</h1><p style="margin:0 0 20px">${e(D.cfg.role)} · ${e(D.cfg.phone)}</p><div style="width:360px;margin:0 auto">${qrSvg(qrText(qt))}</div><p style="margin-top:16px">Наведите камеру телефона</p><script>onload=()=>print()<\/script>`);
+  w.document.close();
+}
+
+/* ===== Публичная страница ===== */
+function pub(){
+  const c=D.cfg;applyTheme();document.title=c.name+" — "+c.role+", Астана";
+  $("#app").innerHTML=`<div class="wrap">
+  <div class="brand"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="#fff"/></svg></i>iMPROVE</div>
+  <h1>${e(c.name)}</h1><div class="sub">${e(c.sub)}</div>
+  <div class="role">${e(c.role)}</div><p class="c mu">${e(c.desc)}</p>
+  <div class="btns">
+   <a class="b g" target="_blank" rel="noopener" href="${wl("Пишу из приложения 2ГИС.")}" onclick="hit('wa')">💬 Записаться в WhatsApp</a>
+   <a class="b i" target="_blank" rel="noopener" href="${e(c.ig)}" onclick="hit('ig')">📸 Instagram</a>
+   <a class="b p" href="tel:${e(c.phone)}" onclick="hit('call')">📞 ${e(c.phone)}</a>
+  </div>
+  <h2 class="c" style="font-size:40px">Прайс</h2>
+  ${D.cats.map((k,i)=>`<section class="cat"><h2>${e(k.n)}</h2>${(k.items||[]).map((s,j)=>`<a class="row" target="_blank" rel="noopener" href="${wl("Хочу записаться на услугу: "+s.n+" ("+rub(s.p)+").")}" onclick="hit('s_${i}_${j}')"><span>${e(s.n)}</span><u></u><b>${rub(s.p)}</b></a>`).join("")}</section>`).join("")}
+  <p class="hint">Нажмите на услугу — откроется WhatsApp с готовым сообщением</p>
+  <div class="btns"><a class="b p" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.addr)}">📍 ${e(c.addr)}</a></div>
+  <h2 class="c" style="font-size:30px;margin-top:26px">QR-код сайта</h2><div class="qr">${qrSvg(siteUrl())}</div><p class="hint">Покажите QR друзьям — откроется эта страница</p>
+  <div class="foot">Сайт создан в iMPROVE · <a href="#admin">Вход для администратора</a></div></div>`;
+  if(!sessionStorage.v){sessionStorage.v=1;hit("v")}
+}
+
+/* ===== Вход администратора ===== */
+function adm(){
+  if(sessionStorage.adm==="1"&&D.auth)return dash();
+  const A=!!D.auth;
+  $("#app").innerHTML=`<div class="wrap"><a class="back" href="#">← Назад к сайту</a>
+  <div class="box" style="margin-top:14px"><h3>${A?"Вход в настройки":"Создайте доступ"}</h3>
+  <p class="mu" style="margin:0">${A?"Введите логин и пароль администратора":"Первый вход: придумайте логин (от 3 символов) и пароль (от 4 символов)"}</p>
+  <label for="lu">Логин</label><input id="lu" autocomplete="username">
+  <label for="lp">Пароль</label><input id="lp" type="password" autocomplete="${A?"current-password":"new-password"}">
+  <button class="btn" onclick="login()">${A?"Войти в кабинет":"Создать и войти"}</button><p id="er" class="er"></p></div></div>`;
+  $("#lp").onkeydown=ev=>{if(ev.key==="Enter")login()};
+}
+async function login(){
+  const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value,er=$("#er");
+  if(u.length<3||p.length<4)return er.textContent="Логин — от 3 символов, пароль — от 4";
+  const h=await H(u+":"+p);
+  if(!D.auth){
+    D.auth={u,h};
+    if(!await save()){delete D.auth;return er.textContent="Не удалось сохранить. Проверьте интернет и настройки Firebase"}
+  }else if(D.auth.u!==u||D.auth.h!==h)return er.textContent="Неверный логин или пароль";
+  sessionStorage.adm="1";dash();
+}
+const out=()=>{sessionStorage.removeItem("adm");location.hash="";route()};
+
+/* ===== Кабинет ===== */
+function dash(){
+  const c=D.cfg,S=D.stats,f=(k,l)=>`<label>${l}</label><input value="${e(c[k])}" oninput="D.cfg.${k}=this.value">`;
+  const rows=[];D.cats.forEach((k,i)=>(k.items||[]).forEach((s,j)=>{const n=S["s_"+i+"_"+j]||0;if(n)rows.push([s.n,n])}));
+  rows.sort((a,b)=>b[1]-a[1]);
+  $("#app").innerHTML=`<div class="wrap"><div class="top"><a class="back" href="#">← К сайту</a><button class="sm" onclick="out()">Выйти</button></div>
+  <h2 style="font-size:34px">Панель администратора</h2>
+  ${FB?"":`<p class="mu" style="font-size:13px">Данные хранятся в этом браузере. Чтобы правки видели все посетители, подключите Firebase (константа FB в index.html).</p>`}
+  <div class="box"><h3>Основное</h3>${f("name","Название")}${f("sub","Подзаголовок")}${f("role","Специализация")}${f("desc","Описание")}${f("phone","Телефон (+77022750999)")}${f("wa","WhatsApp (цифры: 77022750999)")}${f("ig","Instagram (ссылка)")}${f("addr","Адрес")}
+  </div>
+  <div class="box"><h3>Цвета сайта</h3>
+  <label>Фон сайта</label><div class="sws">${SW("bg",[["Белый","#ffffff"],["Чёрный","#0d0d0d"],["Красный","#b3201f"],["Коричневый","#3e2a1c"],["Бежевый","#f4ead8"],["Тёмно-синий","#14284b"],["Тёмно-зелёный","#12372a"],["Розовый","#fbe4ea"]])}</div>
+  <input type="color" id="c_bg" value="${c.bg}" oninput="D.cfg.bg=this.value;applyTheme()" aria-label="Свой цвет фона">
+  <label>Цвет акцентов (заголовки, цены)</label><div class="sws">${SW("ac",[["Золото","#b8893a"],["Чёрный","#111111"],["Белый","#ffffff"],["Красный","#d62828"],["Коричневый","#7a4a21"],["Розовый","#d6336c"],["Синий","#2563eb"],["Зелёный","#1f9d55"]])}</div>
+  <input type="color" id="c_ac" value="${c.ac}" oninput="D.cfg.ac=this.value;applyTheme()" aria-label="Свой цвет акцентов">
+  <button class="sm" style="margin-top:10px" onclick="setC('bg','#ffffff');setC('ac','#b8893a')">Сбросить на белый</button>
+  <p class="mu" style="font-size:13px;margin:8px 0 0">Текст подбирается автоматически. Нажмите «Сохранить изменения» внизу.</p></div>
+  <div class="box"><h3>Прайс-лист</h3>${D.cats.map((k,i)=>`<div style="margin:14px 0"><div class="r"><input value="${e(k.n)}" oninput="D.cats[${i}].n=this.value" aria-label="Категория" style="font-weight:600"><button class="sm d" onclick="delCat(${i})" aria-label="Удалить категорию">✕</button></div>
+  ${(k.items||[]).map((s,j)=>`<div class="r"><input value="${e(s.n)}" oninput="D.cats[${i}].items[${j}].n=this.value" aria-label="Услуга"><input class="p" type="number" min="0" value="${s.p}" oninput="D.cats[${i}].items[${j}].p=+this.value" aria-label="Цена"><button class="sm d" onclick="delIt(${i},${j})" aria-label="Удалить услугу">✕</button></div>`).join("")}
+  <button class="sm" onclick="addIt(${i})">+ Услуга</button></div>`).join("")}<button class="sm" onclick="addCat()">+ Новая категория</button></div>
+  <div class="box"><h3>Статистика</h3><div class="st"><span>Визиты</span><b>${S.v||0}</b></div><div class="st"><span>WhatsApp</span><b>${S.wa||0}</b></div><div class="st"><span>Instagram</span><b>${S.ig||0}</b></div><div class="st"><span>Звонки</span><b>${S.call||0}</b></div>
+  <label>Заявки по услугам</label>${rows.length?rows.map(r=>`<div class="st"><span>${e(r[0])}</span><b>${r[1]}</b></div>`).join(""):`<p class="mu" style="margin:0">Пока нет нажатий</p>`}</div>
+  <div class="box"><h3>QR-код</h3><label>Куда ведёт QR</label><select onchange="qt=this.value;qshow()"><option value="s" ${qt=="s"?"selected":""}>Ссылка на сайт</option><option value="w" ${qt=="w"?"selected":""}>Чат WhatsApp (запись)</option></select><div id="qb" class="qr"></div><div class="r"><button class="sm" style="flex:1" onclick="qpng()">Скачать PNG</button><button class="sm" style="flex:1" onclick="qprint()">Печать</button></div></div>
+  <div class="box"><h3>Смена доступа</h3><label>Новый логин</label><input id="nu" value="${e(D.auth.u)}"><label>Новый пароль</label><input id="np" type="password" autocomplete="new-password"><button class="sm" style="margin-top:10px" onclick="chg()">Изменить логин и пароль</button></div>
+  <button class="btn" onclick="sv()">Сохранить изменения</button></div>`;
+  qshow();
+}
+async function sv(){toast(await save()?"Сохранено ✓":"Ошибка сохранения")}
+async function chg(){
+  const u=$("#nu").value.trim().toLowerCase(),p=$("#np").value;
+  if(u.length<3||p.length<4)return toast("Логин от 3, пароль от 4 символов");
+  D.auth={u,h:await H(u+":"+p)};toast(await save()?"Доступ обновлён ✓":"Ошибка сохранения");
+}
+function addCat(){D.cats.push({n:"Новая категория",items:[]});dash()}
+function addIt(i){D.cats[i].items.push({n:"Новая услуга",p:0});dash()}
+function delIt(i,j){if(confirm("Удалить услугу?")){D.cats[i].items.splice(j,1);dash()}}
+function delCat(i){if(confirm("Удалить категорию со всеми услугами?")){D.cats.splice(i,1);dash()}}
+
+function route(){applyTheme();location.hash==="#admin"?adm():pub()}
+window.addEventListener("hashchange",route);
+(async()=>{D=await load();D.stats=D.stats||{};D.cats=D.cats||[];D.cfg={...DEF.cfg,...D.cfg};route()})();
+</script>
+</body>
+</html>
