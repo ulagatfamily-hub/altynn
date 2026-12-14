@@ -1,1 +1,1 @@
-# altynn
+# altyn
